@@ -1,0 +1,338 @@
+@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --Neutral-0: hsl(0, 0%, 100%);
+  --Neutral-300: hsl(252, 6%, 83%);
+  --Neutral-500: hsl(245, 15%, 58%);
+  --Neutral-700: hsl(245, 19%, 35%);
+  --Neutral-900: hsl(248, 70%, 10%);
+
+  --Orange-500: hsl(7, 88%, 67%);
+  --Orange-700: hsl(7, 71%, 60%);
+}
+
+* {
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+  font-family: "Inconsolata", "sans-serif";
+}
+
+body {
+  background-image: url("assets/images/background-desktop.png");
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.background-images img {
+  position: absolute;
+  z-index: 0;
+}
+
+.pattern-circle {
+  left: 100px;
+  top: -70px;
+}
+
+.pattern-lines {
+  top: 0px;
+}
+
+.squiggly-bottom {
+  bottom: 10px;
+}
+
+.squiggly-top {
+  right: 10px;
+  top: 20px;
+}
+
+.header {
+  width: 100vw;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-section {
+  margin-top: 20px;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  color: white;
+  font-size: 30px;
+  text-wrap: wrap;
+  width: 40%;
+  text-align: center;
+  line-height: 130%;
+  word-spacing: 15px;
+  margin-bottom: 5px;
+}
+
+.sub-title {
+  font-size: 15px;
+  color: var(--Neutral-500);
+  word-spacing: 10px;
+}
+
+/* main body  */
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.upload-label {
+  cursor: pointer; /* Makes the whole box feel clickable */
+}
+
+.upload-document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  text-align: center;
+  position: relative;
+  margin-bottom: 10px;
+  z-index: 200;
+  width: 500px;
+  height: 150px;
+  border: 2px dashed #9ca3af; /* gray dashed border */
+  border-radius: 12px;
+  background: #19173e;
+}
+
+.upload-document img {
+  width: 40px;
+  height: 40px;
+  z-index: 10;
+}
+
+.upload-document h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #8985a0;
+  margin: 0;
+}
+
+.img-btn {
+  width: 60px;
+  height: 60px;
+  background-color: #2d2f4f;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* .img-btn:hover{
+    scale: 105%;
+} */
+
+.upload-document:hover {
+  border-color: #3b82f6; /* blue on hover */
+  background: #f3f4f6;
+}
+
+/* 
+
+.hello {
+    margin-top: 20px;
+    cursor: pointer;
+    display: inline-block;
+    color: var(--Neutral-500);
+    word-spacing: 7px;
+} */
+
+form {
+  z-index: 100;
+}
+
+form input {
+  background-color: #171636;
+  border: solid 0.5px white;
+  margin-top: 6px;
+  width: 500px;
+  height: 45px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+
+form label {
+  color: white;
+}
+
+form input::placeholder {
+  color: #b5b3c8;
+  padding-left: 20px;
+}
+
+form input:focus,
+form input:not(:placeholder-shown) {
+  padding-left: 20px;
+  color: #b5b3c8;
+}
+
+.generate-ticket {
+  margin-top: 15px;
+  color: #2b0412;
+  background-color: #f67464;
+  border: solid 0.5px;
+  margin-top: 6px;
+  width: 500px;
+  height: 45px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+  z-index: 100;
+  font-weight: bolder;
+  cursor: pointer;
+}
+
+.document-instructions {
+  font-size: 12px;
+  color: var(--Neutral-500);
+  position: relative;
+  top: -3px;
+}
+
+#fname-error {
+  color: var(--Orange-500);
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  position: relative;
+  top: -7px;
+}
+
+#email-error {
+  color: var(--Orange-500);
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  position: relative;
+  top: -7px;
+}
+
+#preview {
+  max-width: 20px;
+  display: none;
+}
+
+.preview-style {
+  min-width: 40px;
+  border-radius: 5px;
+}
+
+.button-div {
+  display: flex;
+  margin: 15px;
+  gap: 15px;
+}
+
+.image-change {
+  cursor: pointer;
+  z-index: 200;
+  padding: 4px;
+  background-color: #333051;
+  border-style: solid;
+  color: white;
+  border-color: transparent;
+  border-radius: 3px;
+}
+
+.image-change:hover {
+  text-decoration: underline;
+}
+
+.respone-text {
+  font-size: 45px;
+  text-wrap: break;
+  margin-top: 20px;
+  color: white;
+  word-wrap: break-word; /* helps long words wrap */
+  white-space: normal; /* allows wrapping */
+  width: 600px;
+  text-align: center;
+}
+
+.secondary-text {
+  margin-top: 20px;
+  margin-bottom: 50px;
+  width: 300px;
+  color: white;
+  font-weight: normal;
+}
+
+/* .fname-value {
+  color: red;
+} */
+
+.image-div {
+  display: flex;
+  flex-direction: column;
+}
+
+.high-div {
+  position: absolute;
+  /* border: solid 1px red; */
+  width: 40rem;
+  padding: 20px;
+}
+
+.lower-div {
+  position: absolute;
+  width: 40rem;
+  /* border: solid 1px green; */
+  transform: translateY(165px);
+  padding-left: 20px;
+  display: flex;
+}
+
+.ticket-logo {
+  scale: 110%;
+  margin-bottom: 20px;
+}
+
+.ticket-desc {
+  position: relative;
+  right: -40px;
+  color: #b0adc5;
+}
+
+.ticket-pic {
+  border-radius: 7px;
+  scale: 120%;
+}
+
+.ticket-user {
+  position: relative;
+  top: 40px;
+  left: -40px;
+  color: white;
+  font-weight: normal;
+}
+
+.ticket-name {
+  position: relative;
+  right: -40px;
+  color: white;
+  font-size: 25px;
+}
+
+.hidden {
+  display: none;
+}
+
+.attribution {
+  display: none;
+}
